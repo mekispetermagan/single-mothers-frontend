@@ -1,0 +1,1 @@
+enum ReviewDecision { active, rejected }
