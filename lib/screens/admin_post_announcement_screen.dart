@@ -1,13 +1,19 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:single_mothers/widgets/buttons.dart';
 
 class AdminPostAnnouncementScreen extends StatelessWidget {
   final String title;
   final String body;
   final bool anonymous;
+  final String? imageFilename;
   final ValueChanged<String> onTitleChanged;
   final ValueChanged<String> onBodyChanged;
   final ValueChanged<bool> onAnonymousChanged;
+  final ValueChanged<({Uint8List bytes, String filename})> onImagePicked;
+  final VoidCallback onClearImage;
   final VoidCallback onSubmit;
   final VoidCallback onHome;
   final VoidCallback onLogout;
@@ -21,9 +27,12 @@ class AdminPostAnnouncementScreen extends StatelessWidget {
     required this.title,
     required this.body,
     required this.anonymous,
+    required this.imageFilename,
     required this.onTitleChanged,
     required this.onBodyChanged,
     required this.onAnonymousChanged,
+    required this.onImagePicked,
+    required this.onClearImage,
     required this.onSubmit,
     required this.onHome,
     required this.onLogout,
@@ -34,6 +43,17 @@ class AdminPostAnnouncementScreen extends StatelessWidget {
     required this.clearMessage,
     super.key,
   });
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final file = await picker.pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+
+    onImagePicked((
+      bytes: await file.readAsBytes(),
+      filename: file.name,
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +123,32 @@ class AdminPostAnnouncementScreen extends StatelessWidget {
                           ),
                           value: anonymous,
                           onChanged: onAnonymousChanged,
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            OutlinedButton(
+                              onPressed: _pickImage,
+                              child: Text(
+                                imageFilename == null ? 'Pick image' : 'Change image',
+                              ),
+                            ),
+                            if (imageFilename != null) ...[
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  imageFilename!,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              IconButton(
+                                onPressed: onClearImage,
+                                icon: const Icon(Icons.close),
+                                tooltip: 'Remove image',
+                              ),
+                            ],
+                          ],
                         ),
                       ],
                     ),

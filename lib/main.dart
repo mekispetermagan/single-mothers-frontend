@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import "package:single_mothers/screens.dart";
 import "package:single_mothers/controllers.dart";
 import "package:single_mothers/managers.dart";
@@ -229,6 +230,12 @@ class AppRootState extends State<AppRoot> {
                 onTitleChanged: _postAnnouncementManager.setTitle,
                 onBodyChanged: _postAnnouncementManager.setBody,
                 onAnonymousChanged: _postAnnouncementManager.setAnonymous,
+                onImagePicked: (image) => _postAnnouncementManager.setImage(
+                  bytes: image.bytes,
+                  filename: image.filename,
+                ),
+                onClearImage: _postAnnouncementManager.clearImage,
+                imageFilename: _postAnnouncementManager.imageFilename,
                 isSubmitEnabled: _postAnnouncementManager.isSubmitEnabled,
                 titleError: _postAnnouncementManager.titleError,
                 bodyError: _postAnnouncementManager.bodyError,

@@ -40,6 +40,47 @@ class PrimaryActionButton extends StatelessWidget {
   }
 }
 
+class PrimaryActionButtonWithIcon extends StatelessWidget {
+  final String text;
+  final Icon icon;
+  final String nullText;
+  final VoidCallback? onPressed;
+  final double fontSize;
+  const PrimaryActionButtonWithIcon({
+    required this.text,
+    required this.icon,
+    required this.onPressed,
+    this.fontSize=24,
+    nullText,
+    super.key,
+  }) : nullText = nullText ?? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme cs = Theme.of(context).colorScheme;
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      label: Text(
+        onPressed != null ? text : nullText,
+        style: TextStyle(
+          fontSize: fontSize,
+        ),
+      ),
+      icon: icon,
+      style: ButtonStyle(
+        backgroundColor: WidgetStatePropertyAll(
+          cs.primaryContainer,
+        ),
+        foregroundColor: WidgetStatePropertyAll(
+          cs.onPrimaryContainer,
+        ),
+        padding: WidgetStatePropertyAll(
+          EdgeInsets.all(12),
+        ),
+      ),    );
+  }
+}
+
 class LogoutButton extends StatelessWidget {
   final VoidCallback onPressed;
 

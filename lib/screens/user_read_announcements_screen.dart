@@ -71,10 +71,10 @@ class UserReadAnnouncementsScreen extends StatelessWidget {
                     ),
                     Align(
                       alignment: Alignment.centerRight,
-                      child: FilledButton.icon(
+                      child: PrimaryActionButtonWithIcon(
+                        text: 'Home',
                         onPressed: onHome,
                         icon: const Icon(Icons.home),
-                        label: const Text('Home'),
                       ),
                     ),
                   ],

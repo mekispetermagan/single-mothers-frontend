@@ -77,6 +77,7 @@ class UserReadAnnouncementsManager extends ChangeNotifier {
           body: map['body'] as String,
           author: map['author_name'] as String,
           createdAt: DateTime.parse(map['created_at'] as String),
+          imageUrl: map['image_url'] as String?,
         );
       }).toList();
 

@@ -4,6 +4,7 @@ class AnnouncementData {
   final String body;
   final String author;
   final DateTime createdAt;
+  final String? imageUrl;
 
   const AnnouncementData({
     required this.id,
@@ -11,5 +12,6 @@ class AnnouncementData {
     required this.body,
     required this.author,
     required this.createdAt,
+    required this.imageUrl,
   });
 }

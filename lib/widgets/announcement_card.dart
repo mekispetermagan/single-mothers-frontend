@@ -19,6 +19,8 @@ class AnnouncementCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final imageUrl = announcement.imageUrl;
+
     return Card(
       child: ExpansionTile(
         title: Text(announcement.title),
@@ -32,6 +34,19 @@ class AnnouncementCard extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (imageUrl != null) ...[
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: 240,
+                maxHeight: 240,
+              ),
+              child: Image.network(
+                imageUrl,
+                fit: BoxFit.contain,
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           Text(announcement.body),
         ],
       ),
